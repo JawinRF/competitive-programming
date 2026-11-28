@@ -48,6 +48,22 @@ if '+':
 	i-1,j+1
 	or i,j+1
 
+The time complexity is O(m*(x+m)*(y+m))
+but we can make it 1D dp.
+For each count j of power=2 stones store only the maximum count of power=1 stones you can have.
+
+if we have two states (i1,j) and (i2,j)
+with i1 < i2
+to reach i1-1,j its enough to have i2,j
+to reach i1+1,j-1 we can reach i2+1,j-1 from i2,j
+now i2+1>i1+1 so its better
+
+lly
+its better to reach i2-1 instead of i1-1 for i-1,j+1
+and i,j+1
+
+so keeping the maximum count of power=1 stones for each count of power=2 stones is enough.
+
 */
 const int X = 51 , Y = 51 , M = 51 ;
 bool dp[X+M][Y+M] ;
