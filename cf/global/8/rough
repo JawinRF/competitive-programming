@@ -1,0 +1,29 @@
+if X is submask of Y
+
+there is no point of performing the operation on X and Y
+
+so the process haults if all pairs of this form
+
+WLOG i can call a[i] as X and b[j] as Y or vice versa
+
+(X + 2^b)^2 + (Y-2^b)^2 >= X^2 + Y^2
+for X>=Y and bth bit is set in Y but not in X
+
+Since a AND operation deletes the bit from Y and introduces it in X
+for every bit present in Y and not in X . the overall score of the array increases
+
+but this inequality doesn't necessarily work X<Y.
+
+Essentially this operation produces the intersection and union of binary representations of  X and Y
+
+consider Indexof max(array) = j
+
+t = a[i]
+a[i] = a[i] AND a[j]
+a[j] = a[j] OR a[i]
+
+Corrections and follow-up
+
+- AND and OR both use the original values of the pair. In the pseudocode above, the last line should be a[j] = a[j] OR t.
+- My first single-pass construction was incomplete. Applying AND and OR to 5 and 6 takes [3,5,6] to [3,4,7], with a score of 74. Applying the operation to 3 and 4 then gives [0,7,7], with a score of 98.
+- I then independently wrote the correct quadratic construction and derived the bit-count optimization.
