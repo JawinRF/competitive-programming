@@ -1,0 +1,100 @@
+if after a operation x is such that
+
+there exists a'[i1] >x then we can't find a pair for such
+
+a'[i]
+
+so the operation must happen for the largest to smallest
+
+1  2 3 4
+
+take 2,3 then x = 3
+we cant find for 4
+
+one candidate is the maximum of a
+here 4
+
+generate pairs (x1,x2 )
+
+and attach it to x1+x2
+
+since a[i]<=1e6 we have 2e6 such unique attachments
+
+pick a node
+
+a edge (x1,x2) attached to it leads us to max(x1,x2)
+and removes x1,x2 from set
+
+Find backtracking . to count TC . count how many calls the recursion can make and then multiply by the work per call .
+
+here if k elements are unmarked ,func can try atmost k*(k-1) ordered pairs. Each recursive call marks two elements, so it continues with K-2 elements
+
+N*(N-1)*F(N-2) = ... = N*(N-1)*(N-2) ... *1 = N!
+
+each call spends O(N^2) per loop
+
+so TC of func is N^2 * N!
+
+int func(vector<int> &vis,vector<int> &a,int s){
+    if(count(all(vis),0)==0)return true ;
+
+    for(int i = 0 ; i < a.size() ; ++i){
+        if(vis[i]==0 && a[i]==s){
+            vis[i] = 1 ;
+            bool ok = false ;
+            for(int j=0;j<a.size();j++){
+                if(vis[j]==0 && a[j]<=s){
+                    vis[j] = 1 ;
+                    ok |= func(vis,a,a[i]+a[j]) ;
+                    vis[j] = 0 ;
+                    if(ok)break ;
+                }
+            }
+            vis[i] = 0 ;
+            if(ok)return true ;
+        }
+    }
+    return false ;
+}
+void solve(){
+    int n  ; cin >> n ;
+    n *= 2 ;
+    vector<int> a(n) ; read(a) ;
+    vector<int> vis(n,0) ;
+    for(int i =  0 ; i < n ; ++i){
+        if(func(vis,a,a[i])){
+            YES(1) ;
+            return ;
+        }
+    }
+    YES(0) ;
+}
+
+signed main() {
+    ios_base::sync_with_stdio(false);
+    cin.tie(0);
+    // freopen("input.txt","r",stdin);
+    // freopen("output.txt","w",stdout);
+    using namespace chrono;
+    auto start = high_resolution_clock::now();
+    cerr<<"compiled"<<"\n";
+
+    int tc =  1 ;
+    cin >> tc ;
+
+    while(tc--){
+        solve();
+    }
+    auto end = high_resolution_clock::now();
+    duration<double> diff = end - start;
+    cerr << fixed << setprecision(9) << diff.count() << "\n";
+    return 0;
+}
+
+One two pairs are picked
+
+next sum is constrained by max of the two
+
+hence we need to pick the max over the array in the first pick
+
+similarly need to pick the max in next attempt
