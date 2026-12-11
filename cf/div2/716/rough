@@ -1,0 +1,145 @@
+1 , 2 , 3 , 4
+
+0
+-1
+-1
+-1
+-1
+
+Turn 1 :
+0
+1
+-1
+-1
+-1
+
+Turn 2 :
+0
+1
+2
+-1
+-1
+
+
+------------------------------------
+[3,4]
+
+0
+-1
+-1
+-1
+-1
+
+Turn 3 :
+0
+-1
+-1
+1
+-1
+
+Turn 4:
+0
+-1
+-1
+1
+2 ( cz 3*4 = 12 modulo 8 = 4 )
+
+
+-------------------
+
+Merge
+
+0 , 1 , 2 , -1 , -1
+
+and
+
+0, -1 , -1 ,1 , 2
+
+
+find for each value p a q such that p*q = 1 modulo N
+
+inv[i] for all i<N modulo N
+
+N%i
+
+N = [ N/i]*i + N%i
+
+Take modulo N
+
+0 = [N/i]*i + N%i modulo N
+multiply with inv ( i )
+
+(N-[N/i]moduloN) = (N%i)*inv[i] modulo N
+
+multiply with inv(N%i)
+
+(N-[N/i] modulo N ) * inv[N%i] = inv[i] modulo N
+
+so we can merge the two vectors
+
+
+TC =
+
+Oh no! its not (n/2)^2 + ... its n*(n/2)
+
+ALso
+
+this step is not always legal:
+Multiply by multiply with inv(N%i) given N is not necessarily Prime
+
+
+if d is such that gcd(d,N)>1 we can never select
+
+Reason:
+the number formed can be written k*d
+
+Now to study k*d modulo N
+express k*d in terms of N
+
+k*d = q*N + r
+
+=> r =  k*d - q*N
+express N interms of gcd(N,d) = P
+
+r = P(-q*m + k*Q)
+since P>1
+r!=1
+so it can't be 1 which has none
+
+
+So consider the product of all numbers in [1,N-1] except all d
+
+let it be M
+
+consider k' = M modulo N
+
+if k' == 1 :
+	keep all
+if k' is such that gcd(k',N)==1
+	this must hit if prev doesn't cause the only case if not is gcd(k',N)>1 which cant happen
+	then k' is a term in collection of these numbers
+	remove it the the remaining product is congruent modulo to 1 mod N
+
+
+Final reasoning and corrections
+
+- Only numbers coprime to n can appear in a valid product. If a
+  selected number shares a factor p > 1 with n, then p divides both
+  the product and n. It also divides the remainder. The remainder
+  can be zero, and it cannot be 1.
+- Take every number in [1, n-1] coprime to n. Reduce the product
+  modulo n after each multiplication to obtain the residue R.
+- The product of numbers coprime to n is coprime to n. Taking its
+  residue preserves that property, so R itself is in the collection.
+- If R == 1, keep every eligible number. Otherwise, remove R.
+  If Q is the remaining product, then R * Q is congruent to R
+  modulo n. Cancel R because gcd(R, n) == 1 to get Q congruent to 1.
+- This gives the maximum length. When R == 1, all eligible numbers
+  fit. Otherwise, the full collection fails and one deletion suffices.
+- The inverse recurrence above is not valid in general for composite
+  n. Even if i has an inverse, n % i may have none. For n = 8 and
+  i = 3, n % i is 2 and gcd(2, 8) is 2.
+- The full product can overflow even long long. Reduce after each
+  multiplication.
+- The inverse-search fallback is unnecessary. R is in the collection
+  and removing R gives the required product.
