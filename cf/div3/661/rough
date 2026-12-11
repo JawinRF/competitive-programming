@@ -1,0 +1,33 @@
+Original count-only draft from D.cpp
+
+//     int cnt[2] = {0,0};
+//     int create = 0 ;
+//     for(char c:s){
+//         int x = (c - '0')^1 ;
+//         if(cnt[x] > 0){
+//             cnt[x]--;
+//             cnt[x^1]++ ;
+//         }
+//         else{
+//             create++ ;
+//             cnt[x^1]++ ;
+//         }
+//     }
+//     put(create) ;
+
+Final reasoning
+
+- cnt[0] and cnt[1] store IDs of subsequences that end in 0 and 1.
+- For each character, take an ID from the bucket for the opposite
+  character if that bucket has an ID. Append the character to that
+  subsequence and move its ID to the bucket for the current character.
+- If the opposite bucket is empty, create a new subsequence.
+- IDs in the same bucket are interchangeable for future decisions.
+- Suppose an optimal completion starts a new subsequence at the
+  current character even though an existing subsequence can take it.
+  Append the new subsequence, including its future continuation, to
+  that existing subsequence. If the existing subsequence had a
+  continuation of its own, put it in a separate subsequence. Both
+  still alternate, and the total number of subsequences does not
+  increase. Thus an optimal completion can reuse the ID.
+- Time is O(n) amortized. Extra space is O(n).
