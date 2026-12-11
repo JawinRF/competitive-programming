@@ -1,0 +1,35 @@
+0:
+
+a[0]-b[0]
+
+1:
+
+a[0]-b[0] ,  a[1 ]
+
+when one reaches the jth taster
+x1,x2,x3,...xk
+
+find k' <= k such that xk'>=b[j]
+
+[0....k'-1] we can consume all this
+This is fine because consume = delete and each tea is deleted atmost once
+
+k'....k
+xk' , xk'+1 , ... , xk
+
+I can use a priority queue with a variable
+
+Follow-up from Astra's review
+
+Before taster i, sub is the sum of the capacities of the previous tasters.
+The amount of tea left is its heap value minus sub. Insert a[i] + sub so
+the new tea starts with a[i]. Subtracting the same sub from all heap
+values preserves their order.
+
+Pop every tea with at most b[i] left and add its remaining amount to the
+taster's total. This includes exact equality. Each tea still in the heap
+contributes b[i]. Add pq.size() * b[i] to the total, then increase sub by
+b[i] to update all remaining teas together.
+
+Each tea enters the heap once and leaves at most once. Across the whole
+test case, this gives O(n log n) time and O(n) space.
