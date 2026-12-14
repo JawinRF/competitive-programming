@@ -1,0 +1,26 @@
+Original rough work
+
+15! exceeds 10^12
+
+Final reasoning
+
+- Since 15! exceeds 10^12, there are at most 14 relevant factorial values.
+  The code starts at 1! because 0! has the same value.
+- dp[x] is the minimum number of distinct factorials that sum to x.
+- For each factorial f, copy the existing states to keep the choices
+  that skip f. For each reachable x with x + f <= n, also consider
+  taking f: dp_new[x+f] = min(dp_new[x+f], dp[x]+1).
+- The binary representation of n-x uses exactly popcount(n-x)
+  distinct powers of two.
+- Take the minimum of dp[x] + popcount(n-x) over all reachable x <= n.
+- 1! and 2! are powers of two as well. If the factorial subset and
+  the binary remainder use the same power, merge two copies into the
+  next power of two. Repeat until the powers are distinct. Each merge
+  reduces the term count, so this overlap cannot give an answer below
+  the true minimum. Enumerating only 3! through 14! avoids the overlap.
+
+Possible optimization from review
+
+Enumerate the 2^12 subsets of 3! through 14! directly with bitmasks or
+DFS. Precompute each subset's sum and size once for all test cases to
+avoid ordered-map overhead. The saved solution uses the original DP.
