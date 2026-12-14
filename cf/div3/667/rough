@@ -1,0 +1,39 @@
+/*
+Find lsb in decimal system
+*/
+
+Whiteboard screenshot
+
+See D-whiteboard.png for the handwritten rough work.
+
+Final observations
+
+1. Find the least significant nonzero decimal digit of n.
+2. Let d be that digit and k its position, counting from zero at the right.
+3. The smallest increment that produces a carry at position k is
+   (10-d) * 10^k.
+4. Before reaching the carry boundary, the digits above k stay the
+   same. The digit at k can only increase, and the lower digits start
+   at zero. Thus every skipped number has a digit sum at least as
+   large as the current one.
+5. If the current digit sum exceeds s, all those intermediate numbers
+   also exceed s and can be skipped.
+6. Repeat until the digit sum is at most s.
+7. Each update increases the number of trailing zeros by at least one,
+   so there are at most O(log n) updates.
+8. The updates move forward and skip only infeasible numbers. The
+   first feasible number reached is therefore optimal.
+
+Post-solution implementation improvement
+
+Compute the increment directly using integer arithmetic. Set p to the
+place value of the rightmost nonzero digit, then add (10-d) * p to n.
+This avoids reconstructing the destination and calling powl().
+
+int update(int &a){
+    int p = 1 ;
+    while((a/p)%10 == 0) p *= 10 ;
+    int add = (10-(a/p)%10)*p ;
+    a += add ;
+    return add ;
+}
