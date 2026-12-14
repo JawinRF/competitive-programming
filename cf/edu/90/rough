@@ -1,0 +1,53 @@
+/*
+if subarray length is even . reversing would swap positions of even idx and odd idx elements
+else it doesn't
+
+so doing odd length subarrays is off no use
+
+
+If we consider even length subarray flip
+=> l and r have different parity
+
+p[l-1] + s[r+1] + ( odd positional sum [ l...r ] )
+
+
+for idx = i and i is odd then
+
+where l is even
+p[l-1] + (odd[r] - odd[l-1] ) +s[r+1] 
+
+
+if i is even
+l is odd
+p[l-1] + (odd[r] - odd[l-1] ) + s[r+1] 
+
+
+
+for a given i:
+
+odd[i]+s[i+1] + (p[l-1]-odd[l-1]) 
+
+maintain two variables l odd and l even
+for lodd make it -INF , leven = 0 
+*/
+
+Final observations
+
+1. Reversing an odd-length subarray preserves index parity, so it
+   cannot improve the even-index sum.
+2. Reversing an even-length subarray exchanges the parity of every
+   element inside it.
+3. For an even-length reversal [l,r], the resulting sum is:
+       p[l-1] + odd[r] - odd[l-1] + s[r+1]
+   Here p and s are even-index prefix and suffix sums, and odd is
+   the odd-index prefix sum. A prefix or suffix outside the array
+   contributes zero.
+4. Rearrange that expression as:
+       (odd[r] + s[r+1]) + (p[l-1] - odd[l-1])
+5. The first term depends only on r. The second depends only on l.
+6. The endpoints have opposite parity. Keep one running maximum
+   for even left endpoints and one for odd left endpoints.
+7. Initialize leven = 0 for l = 0. Initialize lodd = -INF because
+   there is no valid odd left endpoint at the start.
+8. Initialize the answer with the original even-index sum to cover
+   the option of doing no reversal.
