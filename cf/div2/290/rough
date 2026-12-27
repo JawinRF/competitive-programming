@@ -1,0 +1,23 @@
+My approach — Recursive prefix partitioning
+
+1. All names in [l,r] share a prefix of length pos.
+2. Split the range into consecutive groups with the same character at pos.
+3. For each pair of consecutive groups, add an edge from the first group's
+   character to the second group's character. This is their first difference.
+4. Process each group recursively at pos+1.
+5. A name that ends at pos must come before every longer name with that
+   prefix. Skip such names at the start of the range. If one occurs after
+   a longer name, the order is impossible.
+6. Run Kahn's algorithm on all 26 letters, including unused letters.
+7. If the algorithm processes fewer than 26 letters, the graph contains
+   a cycle and the order is impossible.
+
+Post-solution simplification
+
+A sequence is sorted if and only if every adjacent pair is sorted.
+Transitivity then gives the order of every pair.
+
+Compare consecutive names. At the first difference, add an edge from
+the earlier name's letter to the later name's letter and stop comparing
+that pair. If the common prefix covers the shorter name, reject the pair
+only if the longer name comes first. Run the same topological sort.
