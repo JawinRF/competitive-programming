@@ -1,0 +1,73 @@
+Original rough work
+
+I gave this solution, my idea was that once we partition it, it's the same subproblem but just shifted by one character. I thought of it like a segment tree. Initially I have a node N covering range from zero to N minus one. Then I have two options, like similar to like left subtree and right subtree. One would be to convert all the first half characters to C and do the same on the right, do the same recursive problem on the right. And other would be to do the opposite. The thing is, it is I would have one node in the first level, two nodes in the second, and so on. You can think of it in the opposite way also. Last level would have N nodes, the previous will have N by 2. And from previous one we'll have N by 4 and so on. So this process must terminate. So the height of the tree would be like log N or something. So now what's the actual work done at each level? So it's like, let's say level, some level has N by 2 to the power k to be the size of each node. Then there would be 2 to the power k such nodes in that level. And we traverse across that range, right? So essentially the work done is just N. So since there are log N levels, we have N times log N
+
+### 1. Correctness
+
+Let cost(d,l,r,s) be the minimum number of changes needed to make
+s[l..r] a c-good string, where c = 'a' + d. The root covers [0,n-1].
+
+For a single character, the cost is 0 if it equals c and 1 otherwise.
+For a longer interval, the definition gives exactly two choices.
+
+1. Change the entire left half to c and solve the right half for c+1.
+   The cost is l1 + r1.
+2. Change the entire right half to c and solve the left half for c+1.
+   The cost is l2 + r2.
+
+Each mismatch in the half assigned to c requires exactly one change.
+By induction, each recursive call returns the minimum cost for its half.
+The halves are disjoint, so their costs add. Both choices produce valid
+strings and cover every valid construction. Thus min(l1 + r1, l2 + r2)
+is the minimum cost for the whole interval.
+
+### 2. Work at each level
+
+Each internal node scans both halves once. Together the two loops
+inspect every character in that node's interval exactly once.
+
+| Level    | Nodes | Work per node | Total work |
+| -------- | ----- | ------------- | ---------- |
+| 0        | 1     | n             | n          |
+| 1        | 2     | n/2           | n          |
+| 2        | 4     | n/4           | n          |
+| 3        | 8     | n/8           | n          |
+| k        | 2^k   | n/2^k         | n          |
+| log₂ n   | n     | 1             | n          |
+
+At level k, the intervals partition the string. The total work is
+2^k * (n/2^k) = n. There are log₂ n internal levels and n leaves.
+
+T(1) = Θ(1)
+T(n) = 2T(n/2) + Θ(n)
+
+Time = Θ(n log n)
+Auxiliary space = Θ(log n)
+
+The calls share the string by reference. Each call stores a constant
+amount of local data. Only one path from the root to a leaf needs
+stack space at a time.
+
+### 3. Post-solution observation — comparison with a segment tree
+
+Both trees have n leaves. Every internal node has two children, so
+there are n-1 internal nodes and 2n-1 nodes in total.
+
+|                        | Segment tree build | My solution  |
+| ---------------------- | ------------------ | ------------ |
+| Number of nodes        | 2n-1               | 2n-1         |
+| Work per internal node | Θ(1)               | Θ(r-l+1)     |
+| Total time             | Θ(n)               | Θ(n log n)   |
+
+A segment tree for range sums combines two child sums in constant
+time. My solution scans the interval to count mismatches.
+
+With prefix frequencies, let pref[c][i] count occurrences of c in
+the first i characters. For an inclusive range [l,r],
+
+matches = pref[c][r+1] - pref[c][l]
+mismatches = (r-l+1) - matches
+
+Each half then takes O(1) time to check. The recurrence becomes
+T(n) = 2T(n/2) + O(1). Building the table takes O(26n) time and
+space. For a fixed alphabet, total time and auxiliary space are O(n).
